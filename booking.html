@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings - RailBook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="index.html">
+          <span class="logo-icon">🚄</span>
+          <span class="logo-text">RailBook</span>
+        </a>
+      </div>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="search.html">Search Trains</a></li>
+        <li><a href="booking.html" class="active">My Bookings</a></li>
+        <li><a href="tracking.html">Track Train</a></li>
+        <li><a href="#" id="authLink">Login</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon">🌙</span>
+      </button>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-container">
+    <div class="container">
+      <h1 class="page-title">My Bookings</h1>
+        
+        
+      <div class="booking-tabs">
+        <button class="tab-btn active" data-tab="upcoming">Upcoming</button>
+        <button class="tab-btn" data-tab="upcoming">Completed</button>
+        <button class="tab-btn" data-tab="upcoming">Cancelled</button>
+      </div>
+
+      <div id="bookingList" class="booking-list">
+          <!-- Bookings will be populated here -->
+      </div>
+
+      <div id="noBookings" class="no-bookings" style="display: none;">
+        <div class="empty-state">
+          <span class="empty-icon">📭</span>
+          <h3>No Booking Found</h3>
+          <p>Your booked tickets will appear here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ticketModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Ticket Details</h2>
+      <div id="ticketDetails"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 RailBook. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./data.js"></script>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

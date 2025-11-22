@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - RailBook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="index.html">
+          <span class="logo-icon">🚄</span>
+          <span class="logo-text">RailBook</span>
+        </a>
+      </div>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="search.html">Search Trains</a></li>
+        <li><a href="booking.html">My Bookings</a></li>
+        <li><a href="tracking.html">Track Train</a></li>
+        <li><a href="admin.html" class="active">Admin</a></li>
+        <li><a href="#" id="authLink">Login</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon">🌙</span>
+      </button>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-container">
+    <div class="container">
+      <div class="page-header">
+        <h1 class="page-title">Admin Panel</h1>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" data-tab="trains">Trains</button>
+        <button class="admin-tab-btn" data-tab="bookings">Bookings</button>
+        <button class="admin-tab-btn" data-tab="users">Users</button>
+      </div>
+
+      <div id="adminTrains" class="admin-content active">
+        <h3>Manage Trains</h3>
+        <div class="admin-actions">
+          <button class="btn btn-primary" id="addTrainBtn">Add New Train</button>
+        </div>
+        <div id="trainsList"></div>
+      </div>
+
+      <div id="adminBookings" class="admin-content">
+        <h3>All Bookings</h3>
+        <div id="allBookingsList"></div>
+      </div>
+
+      <div id="adminUsers" class="admin-content">
+        <h3>All Users</h3>
+        <div id="usersList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="addTrainModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Add New Train</h2>
+
+      <form id="addTrainForm">
+        <div class="form-group">
+          <label for="trainNumber">Train Number</label>
+          <input type="text" id="trainNumber" required>
+        </div>
+        <div class="form-group">
+          <label for="trainName">Train Name</label>
+          <input type="text" id="trainName" required>
+        </div>
+        <div class="form-group">
+          <label for="trainFrom">From Station</label>
+          <input type="text" id="trainFrom" required>
+        </div>
+        <div class="form-group">
+          <label for="trainTo">To Station</label>
+          <input type="text" id="trainTo" required>
+        </div>
+        <div class="form-group">
+          <label for="trainDeparture">Departure Time</label>
+          <input type="time" id="trainDeparture" required>
+        </div>
+        <div class="form-group">
+          <label for="trainArrival">Arrival Time</label>
+          <input type="time" id="trainArrival" required>
+        </div>
+        <div class="form-group">
+          <label for="trainDuration">Duration (hours)</label>
+          <input type="number" id="trainDuration" step="0.5" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Add Train</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 RailBook. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./data.js"></script>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Trains - RailBook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html">
+            <span class="logo-icon">🚄</span>
+            <span class="logo-text">RailBook</span>
+          </a>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="search.html" class="active">Search Trains</a></li>
+          <li><a href="booking.html">My Bookings</a></li>
+          <li><a href="tracking.html">Track Train</a></li>
+          <li><a href="#" id="authLink">Login</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="theme-icon">🌙</span>
+        </button>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="page-container">
+      <div class="container">
+        <h1 class="page-title">Search Trains</h1>
+
+        <div class="search-card">
+          <form id="trainSearchForm">
+            <div class="search-grid">
+
+              <div class="form-group">
+                <label for="searchFrom">From Station</label>
+                <input type="text" id="searchFrom" placeholder="Enter departure station" required>
+                <div class="suggestions" id="fromSuggestions"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="searchTo">To Station</label>
+                <input type="text" id="searchTo" placeholder="Enter destination station" required>
+                <div class="suggestions" id="toSuggestions"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="searchDate">Journey Date</label>
+                <input type="date" id="searchDate" required>
+              </div>
+
+              <div class="form-group">
+                <label for="searchClass">Class</label>
+                <select id="searchClass">
+                  <option value="all">All</option>
+                  <option value="1A">First AC</option>
+                  <option value="2A">Second AC</option>
+                  <option value="3A">Third AC (3A)</option>
+                  <option value="SL">Sleeper</option>
+                  <option value="2S">Second Sitting (2S)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="search-actions">
+              <button type="submit" class="btn btn-primary">Search Trains</button>
+              <button type="button" class="btn btn-secondary" id="searchByNumber">Search by Train Number</button>
+            </div>
+          </form>
+        </div>
+        
+        <div id="searchResults" class="search-results">
+          <!-- Results will be populated here -->
+        </div>
+      </div>
+    </div>
+
+    <div id="bookingModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Book Ticket</h2>
+
+        <div id="bookingDetails"></div>
+        <form id="passengerForm">
+
+          <div class="form-group">
+            <label for="passengerName">Passenger Name</label>
+            <input type="text" id="passengerName" placeholder="Enter passenger name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="passengerAge">Age</label>
+            <input type="number" id="passengerAge" placeholder="Enter age" min="1" max="120" required>
+          </div>
+
+          <div class="form-group">
+            <label for="passengerGender">Gender</label>
+            <select id="passengerGender" required>
+              <option value="">Select</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="seatClass">Class</label>
+            <select id="seatClass" required></select>
+          </div>
+          
+          <div class="booking-summary">
+            <p><strong>Total Fare:</strong> <span id="totalFare">0</span></p>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Confirm Booking</button>
+        </form>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <p>&copy; 2025 RailBook. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./data.js"></script>
+    <script type="module" src="./script.js"></script>
+</body>
+</html>

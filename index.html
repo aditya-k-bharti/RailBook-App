@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book train tickets, search trains, and track live status with RailBook - Fast, relliable, and user-friendly.">
+  <meta name="keywords" content="train booking, train ticket, IRCTC alternative, track train.">
+  <title>Train Ticket Booking & Tracking System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+          <span class="logo-icon">🚄</span>
+          <span class="logo-text">RailBook</span>
+      </div>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="search.html">Search Trains</a></li>
+        <li><a href="booking.html">My Bookings</a></li>
+        <li><a href="tracking.html">Track Train</a></li>
+        <li id="adminNavItem" style="display: none;"><a href="admin.html">Admin</a></li>
+        <li><a href="#" id="authLink">Login</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon">🌙</span>
+      </button>
+      <div class="hamburger" id="hamburger" aria-label="menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Book Your Train Journey</h1>
+      <p class="hero-subtitle">Fast, Easy, and Reliable Train Ticket Booking with Real - Time Tracking</p>
+
+      <div class="quick-search">
+        <h2>Quick Search</h2>
+        <form id="quickSearchForm">
+          <div class="search-row">
+
+            <div class="form-group">
+              <label for="fromStation">From</label>
+              <input type="text" id="fromStation" placeholder="Enter departure station" required>
+            </div>
+
+            <div class="form-group">
+              <label for="toStation">To</label>
+              <input type="text" id="toStation" placeholder="Enter destination station" required>
+            </div>
+
+            <div class="form-group">
+              <label for="journeyDate">Date</label>
+              <input type="date" id="journeyDate" required>
+            </div>
+
+          </div>
+          <button type="submit" class="btn btn-primary">Search Trains</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title">Why Choose RailBook?</h2>
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <div class="feature-icon">🎫</div>
+          <h3>Easy Booking</h3>
+          <p>Book your train tickets in just a few clicks with our intuitive interface</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📍</div>
+          <h3>Real - Time Tracking</h3>
+          <p>Track your train's live location and get accurate arrival predictions</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <h3>Secure Payment</h3>
+          <p>Multiple payment options with bank-grade security encryption</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Mobile Friendly</h3>
+          <p>Access from any device - desktop, tablet, or smartphone</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h3>Instant Alerts</h3>
+          <p>Get notifications for booking confirmations and train status updates</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⏱️</div>
+          <h3>24/7 Support</h3>
+          <p>Round-the-clock customer support for all your queries</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="popular-routes">
+    <div class="container">
+      <h2 class="section-title">Popular Routes</h2>
+      <div class="routes-grid" id="popularRoutes">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+
+        <div class="footer-section">
+          <h3>RailBook</h3>
+          <p>Your trusted partner for train ticket booking and tracking</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="search.html">Search</a></li>
+            <li><a href="booking.html">My Booking</a></li>
+            <li><a href="tracking.html">Track</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p>Email : support@railbook.demo</p>
+          <p>Phone: 1800-123-4567</p>
+        </div>
+        
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 RailBook. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./data.js"></script>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

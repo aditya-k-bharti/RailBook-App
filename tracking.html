@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Train - RailBook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html">
+            <span class="logo-icon">🚄</span>
+            <span class="logo-text">RailBook</span>
+          </a>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="search.html">Search Trains</a></li>
+          <li><a href="booking.html">My Bookings</a></li>
+          <li><a href="tracking.html">Track Train</a></li>
+          <li id="adminNavItem" style="display: none;"><a href="admin.html">Admin</a></li>
+          <li><a href="#" id="authLink">Login</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="theme-icon">🌙</span>
+        </button>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+  </nav>
+
+  <div class="page-container">
+    <div class="container">
+      <h1 class="page-title">Track Your Train</h1>
+      <div class="tracking-search">
+        <form id="trackingForm">
+          <div class="tracking-input-group">
+            <div class="form-group">
+              <label for="trackTrainNumber">Train Number or PNR</label>
+              <input type="text" id="trackTrainNumber" placeholder="Enter train number or PNR" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Track Train</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="trackingResults" class="tracking-results" style="display: none;">
+        <div class="training-info-card">
+          <div class="train-header">
+            <h2 id="trackTrainName"></h2>
+            <span class="train-number" id="trackTrainNum"></span>
+          </div>
+          <div class="train-route">
+            <div class="route-point">
+              <span class="route-label">From</span>
+              <span class="route-station" id="trackFromStation"></span>
+            </div>
+            <div class="route-line"></div>
+            <div class="route-point">
+              <span class="route-label">To</span>
+              <span class="route-station" id="trackToStation"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <div class="status-header">
+            <h3>Current Status</h3>
+            <span class="status-badge" id="trainStatus">On Time</span>
+          </div>
+          <div class="status-details">
+            <div class="status-item">
+              <span class="status-label">Current Location</span>
+              <span class="status-value" id="currentLocation">--</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Last Updated</span>
+              <span class="status-value" id="lastUpdated">--</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Delay</span>
+              <span class="status-value" id="delayTime">--</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Expected Arrival</span>
+              <span class="status-value" id="expectedArrival">--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="journey-timeline">
+          <h3>Journey Timeline</h3>
+          <div id="stationList" class="stations-list">
+          <!-- Stations will be populated here -->
+          </div>
+        </div>
+
+        <div class="live-updates">
+          <h3>Live Updates</h3>
+          <div id="liveUpdatesList" class="updates-list">
+          <!-- Updates will be populated here -->
+          </div>
+        </div>
+      </div>
+    
+      <div id="noTracking" class="no-bookings">
+        <div class="empty-state">
+          <span class="empty-icon">🔍</span>
+          <h3>Train Not Found</h3>
+          <p>Please check the train number or PNR and try again.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 RailBook. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./data.js"></script>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
