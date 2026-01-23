@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Bookings - RailBook</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 <body>
   <nav class="navbar">
@@ -16,14 +17,24 @@
         </a>
       </div>
       <ul class="nav-menu" id="navMenu">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="search.html">Search Trains</a></li>
-        <li><a href="booking.html" class="active">My Bookings</a></li>
-        <li><a href="tracking.html">Track Train</a></li>
-        <li><a href="#" id="authLink">Login</a></li>
+        <li><a href="index.html">
+          <i class="bi bi-house-door"></i> Home
+        </a></li>
+        <li><a href="search.html">
+          <i class="bi bi-search"></i> Search Trains
+        </a></li>
+        <li><a href="booking.html" class="active">
+          <i class="bi bi-ticket-perforated"></i> My Bookings
+        </a></li>
+        <li><a href="tracking.html">
+          <i class="bi bi-geo-alt"></i> Track Train
+        </a></li>
       </ul>
+      <button id="settingsToggle" class="settings-toggle" aria-label="Settings">
+        <i class="bi bi-gear"></i>
+      </button>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <span class="theme-icon">🌙</span>
+        <span class="theme-icon"><i class="bi bi-moon-stars"></i></span>
       </button>
       <div class="hamburger" id="hamburger">
         <span></span>
@@ -35,34 +46,113 @@
 
   <div class="page-container">
     <div class="container">
-      <h1 class="page-title">My Bookings</h1>
+      <div class="page-header">
+        <h1 class="page-title">
+          <i class="bibi-ticket-perforated-fill"></i> My Bookings
+        </h1>
+        <p class="page-subtitle">Manage and track all your train reservations</p>
+      </div>
         
         
       <div class="booking-tabs">
-        <button class="tab-btn active" data-tab="upcoming">Upcoming</button>
-        <button class="tab-btn" data-tab="upcoming">Completed</button>
-        <button class="tab-btn" data-tab="upcoming">Cancelled</button>
+        <button class="tab-btn active" data-tab="upcoming">
+          <i class="bi bi-calendar-check"></i>
+          <span>Upcoming</span>
+        </button>
+        <button class="tab-btn" data-tab="completed">
+          <i class="bi bi-check-circle"></i>
+          <span>Completed</span>
+        </button>
+        <button class="tab-btn" data-tab="cancelled">
+          <i class="bi bi-x-circle"></i>
+          <span>Cancelled</span>
+        </button>
       </div>
 
       <div id="bookingList" class="booking-list">
           <!-- Bookings will be populated here -->
       </div>
 
-      <div id="noBookings" class="no-bookings" style="display: none;">
+      <div id="noBookings" class="no-bookings hidden">
         <div class="empty-state">
-          <span class="empty-icon">📭</span>
+          <div class="empty-icon-wrapper">
+            <i class="bi bi-inbox"></i>
+          </div>
           <h3>No Booking Found</h3>
           <p>Your booked tickets will appear here.</p>
+          <a href="search.html" class="btn btn-primary">
+            <i class="bi bi-search"></i> Search Trains
+          </a>
         </div>
       </div>
     </div>
   </div>
 
   <div id="ticketModal" class="modal">
+    <div class="modal-content ticket-modal">
+      <span class="close">&times;</span>
+      <h2><i class="bi bi-ticket-perforated"></i> Ticket Details</h2>
+      <div id="ticketDetails"></div>
+      <div class="ticket-actions">
+        <button class="btn btn-primary" id="downloadTicketBtn">
+          <i class="bi bi-download"></i> Download Ticket
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Confirmation Modal -->
+  <div id="cancelConfirmModal" class="modal">
     <div class="modal-content">
       <span class="close">&times;</span>
-      <h2>Ticket Details</h2>
-      <div id="ticketDetails"></div>
+      <h2><i class="bi bi-exclamation-triangle"></i> Confirm Booking</h2>
+      <p>Are you sure you want to cancel this booking?</p>
+      <p class="warning-text">This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button id="confirmCancelBtn" class="btn btn-danger">
+          <i class="bi bi-check-circle"></i> Yes, Cancel
+        </button>
+        <button id="cancelCancelBtn" class="btn btn-secondary">
+          <i class="bi bi-x-circle"></i> No, Keep It
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2><i class="bi bi-gear"></i> Settings</h2>
+
+      <div class="settings-section" id="userSettings">
+        <!-- User info will be populated here -->
+      </div>
+
+      <div class="settings-section">
+        <h3>Preferences</h3>
+        <div class="settings-item">
+          <label>
+            <input type="checkbox" id="emailNotifications">
+            <span><i class="bi bi-envelope"></i> Email Notifications</span>
+          </label>
+        </div>
+        <div class="settings-item">
+          <label>
+            <input type="checkbox" id="smsNotifications">
+            <span><i class="bi bi-phone"></i> SMS Notifications</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-actions">
+        <button id="logout" class="btn btn-danger btn-full hidden">
+          <i class="bi bi-box-arrow-in-right"></i> Logout
+        </button>
+        <button id="login" class="btn btn-danger btn-full hidden">
+          <i class="bi bi-box-arrow-in-left"></i> Login
+        </button>
+      </div>
     </div>
   </div>
 
@@ -75,6 +165,6 @@
   </footer>
 
   <script type="module" src="./data.js"></script>
-  <script type="module" src="./script.js"></script>
+  <!-- <script type="module" src="./script.js"></script> -->
 </body>
 </html>

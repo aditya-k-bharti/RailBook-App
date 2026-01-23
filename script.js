@@ -3,14 +3,21 @@ import{
   getTrains,
   getUsers,
   getBookings,
+  getCoupons,
   saveTrains,
   saveUsers,
   saveBookings,
+  saveCoupons,
   getCurrentUser,
   setCurrentUser,
   generatePNR,
   generateBookingId,
-  stations
+  generateCouponId,
+  stations,
+  getWeeklyBookings,
+  getMostBookedTrains,
+  validateCoupon,
+  applyCoupon,
 } from './data.js';
 
 // Initialize data on page load
@@ -23,6 +30,10 @@ const SEAT_LABEL_FORMAT = 'CLASS_INDEX';
 // Global variables
 let currentTrain = null;
 let trackingInterval = null;
+let appliedCouponData = null;
+let currentBookingToCancel = null;
+let pendingGuestBooking = null;
+let currentDeleteAction = null;
 
 // ----------Dark Mode Management----------
 function initDarkMode(){
@@ -43,7 +54,7 @@ function toggleDarkMode(){
 function updateThemeIcon(isDark){
   const themeIcons = document.querySelectorAll('.theme-icon');
   themeIcons.forEach(icon => {
-    icon.textContent = isDark ? '☀️' : '🌙';
+    icon.textHTML = isDark ? '<i class="bi bi-sun"></i>' : '<i class="bi bi-moon-stars"></i>';
   });
 }
 
@@ -56,13 +67,18 @@ document.addEventListener('DOMContentLoaded', () => {
   themeToggles.forEach(toggle => {
     toggle.addEventListener('click', toggleDarkMode);
   });
+
+  const settingsToggle = document.querySelectorAll('#settingsToggle');
+  settingsToggle.forEach(toggle => {
+    toggle.addEventListener('click', openSettings);
+  });
 });
 
 // ----------Utility Functions----------
 function showNotification(message, type = 'success'){
   const notification = document.createElement('div');
   notification.className = `notification ${type}`;
-  notification.textContent = message;
+  notification.textContent = `<i class="bi bi-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
   document.body.appendChild(notification);
   setTimeout(() => notification.remove(), 3000);
 }
@@ -239,7 +255,7 @@ if(window.location.pathname.includes('index.html') || window.location.pathname =
     popularRoutes.innerHTML = routes.map(route => `
       <div class="route-card" onclick="searchRoute('${route.from}', '${route.to}')">
         <h3>${route.from} → ${route.to}</h3>
-        <p>${route.trains} trains available</p>
+        <p><i class="bi bi-train-front"></i> ${route.trains} trains available</p>
       </div>
     `).join('');
   }
@@ -400,21 +416,10 @@ if(window.location.pathname.includes('search.html')){
   });
 
   // SearchByNumber button 
-  const searchByNumber = document.getElementById('searchByNumber');
+  const searchByNumber = $id('searchByNumber');
   if(searchByNumber){
     searchByNumber.addEventListener('click', () => {
-      const trainNumber = prompt('Enter train number:');
-      if(trainNumber){
-        const trains = getTrains();
-        const train = trains.find(t => t.number === trainNumber);
-        if(train){
-          if($id('searchFrom')) $id('searchFrom').value = train.from;
-          if($id('searchTo')) $id('searchTo').value = train.to;
-          searchTrains(train.from, train.to, $id('searchDate') ? $id('searchDate').value : new Date().toISOString().split('T')[0]);
-        } else {
-          showNotification('Train not found', 'error');
-        }
-      }
+      
     });
   }
 
@@ -889,7 +894,7 @@ if(window.location.pathname.includes('admin.html')){
     showNotification('Access denied. Admin only.', 'error');
     setTimeout(() => window.location.href = 'index.html', 1500);
   } else{
-    loadAdminData('trains');
+    loadAdminData('dashboard');
 
     // Close modals
     document.querySelectorAll('.close').forEach(close => {

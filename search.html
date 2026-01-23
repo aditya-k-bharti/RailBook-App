@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Search Trains - RailBook</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 <body>
   <nav class="navbar">
@@ -16,14 +17,27 @@
           </a>
         </div>
         <ul class="nav-menu" id="navMenu">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="search.html" class="active">Search Trains</a></li>
-          <li><a href="booking.html">My Bookings</a></li>
-          <li><a href="tracking.html">Track Train</a></li>
-          <li><a href="#" id="authLink">Login</a></li>
+          <li><a href="index.html">
+            <i class="bi bi-house-door"></i> Home
+          </a></li>
+          <li><a href="search.html" class="active">
+            <i class="bi bi-search"></i> Search Trains
+          </a></li>
+          <li><a href="booking.html">
+            <i class="bi bi-ticket-perforated"></i> My Bookings
+          </a></li>
+          <li><a href="tracking.html">
+            <i class="bi bi-geo-alt"></i>Track Train
+          </a></li>
+          <li id="adminNavItem" class="hidden"><a href="admin.html">
+            <i class="bi bi-shield-lock"></i> Admin
+          </a></li>
         </ul>
+        <button id="settingsToggle" class="settings-toggle" aria-label="Settings">
+        <i class="bi bi-gear"></i>
+      </button>
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-          <span class="theme-icon">🌙</span>
+          <span class="theme-icon"><i class="bi bi-moon-stars"></i></span>
         </button>
         <div class="hamburger" id="hamburger">
           <span></span>
@@ -31,109 +45,259 @@
           <span></span>
         </div>
       </div>
-    </nav>
+  </nav>
 
-    <div class="page-container">
-      <div class="container">
-        <h1 class="page-title">Search Trains</h1>
+  <div class="page-container">
+    <div class="container">
+      <h1 class="page-title"><i class="bi bi-search"></i> Search Trains</h1>
 
-        <div class="search-card">
-          <form id="trainSearchForm">
-            <div class="search-grid">
+      <div class="search-card">
+        <form id="trainSearchForm">
+          <div class="search-grid">
 
-              <div class="form-group">
-                <label for="searchFrom">From Station</label>
-                <input type="text" id="searchFrom" placeholder="Enter departure station" required>
-                <div class="suggestions" id="fromSuggestions"></div>
-              </div>
-
-              <div class="form-group">
-                <label for="searchTo">To Station</label>
-                <input type="text" id="searchTo" placeholder="Enter destination station" required>
-                <div class="suggestions" id="toSuggestions"></div>
-              </div>
-
-              <div class="form-group">
-                <label for="searchDate">Journey Date</label>
-                <input type="date" id="searchDate" required>
-              </div>
-
-              <div class="form-group">
-                <label for="searchClass">Class</label>
-                <select id="searchClass">
-                  <option value="all">All</option>
-                  <option value="1A">First AC</option>
-                  <option value="2A">Second AC</option>
-                  <option value="3A">Third AC (3A)</option>
-                  <option value="SL">Sleeper</option>
-                  <option value="2S">Second Sitting (2S)</option>
-                </select>
-              </div>
+            <div class="form-group">
+              <label for="searchFrom">From Station</label>
+              <input type="text" id="searchFrom" placeholder="Enter departure station" required>
+              <div class="suggestions" id="fromSuggestions"></div>
             </div>
 
-            <div class="search-actions">
-              <button type="submit" class="btn btn-primary">Search Trains</button>
-              <button type="button" class="btn btn-secondary" id="searchByNumber">Search by Train Number</button>
+            <div class="form-group">
+              <label for="searchTo">To Station</label>
+              <input type="text" id="searchTo" placeholder="Enter destination station" required>
+              <div class="suggestions" id="toSuggestions"></div>
             </div>
-          </form>
-        </div>
-        
-        <div id="searchResults" class="search-results">
-          <!-- Results will be populated here -->
-        </div>
-      </div>
-    </div>
 
-    <div id="bookingModal" class="modal">
-      <div class="modal-content">
-        <span class="close">&times;</span>
-        <h2>Book Ticket</h2>
+            <div class="form-group">
+              <label for="searchDate">Journey Date</label>
+              <input type="date" id="searchDate" required>
+            </div>
 
-        <div id="bookingDetails"></div>
-        <form id="passengerForm">
-
-          <div class="form-group">
-            <label for="passengerName">Passenger Name</label>
-            <input type="text" id="passengerName" placeholder="Enter passenger name" required>
+            <div class="form-group">
+              <label for="searchClass">Class</label>
+              <select id="searchClass">
+                <option value="all">All</option>
+                <option value="1A">First AC</option>
+                <option value="2A">Second AC</option>
+                <option value="3A">Third AC (3A)</option>
+                <option value="SL">Sleeper</option>
+                <option value="2S">Second Sitting (2S)</option>
+               </select>
+            </div>
           </div>
 
-          <div class="form-group">
-            <label for="passengerAge">Age</label>
-            <input type="number" id="passengerAge" placeholder="Enter age" min="1" max="120" required>
+          <div class="search-actions">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-search"></i> Search Trains
+            </button>
+            <button type="button" class="btn btn-warning" id="searchByNumber">
+              <i class="bi bi-hash"></i> Search by Train Number
+            </button>
+            <button type="button" class="btn btn-warning" id="searchByName">
+              <i class="bi bi-card-text"></i> Search by Name
+            </button>
           </div>
-
-          <div class="form-group">
-            <label for="passengerGender">Gender</label>
-            <select id="passengerGender" required>
-              <option value="">Select</option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="seatClass">Class</label>
-            <select id="seatClass" required></select>
-          </div>
-          
-          <div class="booking-summary">
-            <p><strong>Total Fare:</strong> <span id="totalFare">0</span></p>
-          </div>
-          <button type="submit" class="btn btn-primary btn-full">Confirm Booking</button>
         </form>
       </div>
+        
+      <div id="searchResults" class="search-results">
+        <!-- Results will be populated here -->
+      </div>
     </div>
+  </div>
+  
+  <div id="bookingModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>
+        <i class="bi bi-ticket-perforated"></i> Book Ticket
+      </h2>
 
-    <footer class="footer">
-      <div class="container">
-        <div class="footer-bottom">
-          <p>&copy; 2025 RailBook. All rights reserved.</p>
+      <div id="bookingDetails"></div>
+      <form id="passengerForm">
+        <div class="form-group">
+          <label for="seatClass">Class</label>
+          <select id="seatClass" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="seatCount">Number of Passengers(max 6)</label>
+          <input type="number" id="seatCount" min="1" max="6" value="1" required>
+        </div>
+
+        <div id="passengersContainer">
+          <!-- Passenger forms will be added dynamically -->
+        </div>
+
+        <div class="form-group">
+          <label for="couponCode">Coupon Code (Optional)</label>
+          <div class="coupon-input-group">
+            <input type="text" id="couponCode" placeholder="Enter coupon code">
+            <button id="applyCouponCode" class="btn btn-secondary" type="button">Apply</button>
+          </div>
+          <span id="couponMessage" class="coupon-message"></span>
+        </div>
+          
+        <div class="booking-summary">
+          <p><strong>Base Fare:</strong> <span id="baseFare">₹0</span></p>
+          <p id="discountRow" class="hidden"><strong>Discount:</strong> <span id="discountAmount">₹0</span></p>
+          <p><strong>Total Fare:</strong> <span id="totalFare">0</span></p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="bi bi-check-circle"></i> Confirm Booking
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Guest Registration Modal -->
+  <div id="guestRegistrationModal" class="modal">
+    <div class="modal-content">
+       <h2><i class="bi bi-person-plus"></i> Complete Your Registration
+      </h2>
+      <p>Please provide your details to complete the booking</p>
+      <form id="guestRegistrationForm">
+        <div class="form-group">
+          <label for="guestName">
+            <i class="bi bi-person"></i> Name
+          </label>
+          <input type="text" id="guestName" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label for="guestEmail">
+            <i class="bi bi-envelope"></i> Email
+          </label>
+          <input type="email" id="guestEmail"
+            placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="guestMobile">
+            <i class="bi bi-phone"></i> Mobile Number
+          </label>
+          <input type="tel" id="guestMobile" placeholder="Enter your mobile number" pattern="[0-9]{10}" required>
+        </div>
+        <div class="form-group">
+          <label for="guestPassword">
+            <i class="bi bi-lock"></i> Password
+          </label>
+          <input type="text" id="guestPassword" placeholder="Create a password" required>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">
+          <i class="bi bi-check-circle"></i> Complete Booking
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Booking Success Modal -->
+  <div id="bookingSuccessModal" class="modal">
+    <div class="modal-content success-model">
+      <div class="success-icon">
+        <i class="bi bi-check-circle-fill"></i>
+      </div>
+      <h2>Booking Successful!</h2>
+      <p>Your ticket has been booked successfully.</p>
+      <p><strong>PNR:</strong> <span id="succesPNR"></span></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="viewTicketBtn">
+          <i class="bi bi-eye"></i> View Ticket
+        </button>
+        <button class="btn btn-secondary" id="closeSuccessBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search by Train Number Modal -->
+  <div id="searchNumberModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>
+        <i class="bi bi-hash"></i> Search by Train Number
+      </h2>
+      <form id="trainNumberForm">
+        <div class="form-group">
+          <label for="trainNumber">Train Number</label>
+          <input type="text" id="trainNumber" placeholder="Enter train number (e.g., 12951)" required>
+        </div>
+        <div class="form-group">
+          <label for="numberSearchDate">Journey Date</label>
+          <input type="date" id="numberSearchDate" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="bi bi-search"></i> Search Train
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Search by Train Name Modal -->
+  <div id="searchNameModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>
+        <i class="bi bi-card-text"></i> Search by Train Name
+      </h2>
+      <form id="trainNameForm">
+        <div class="form-group">
+          <label for="trainName">Train Name</label>
+          <input type="text" id="trainName" placeholder="Enter train name (e.g., Rajdhani)" required>
+        </div>
+        <div class="form-group">
+          <label for="nameSearchDate">Journey Date</label>
+          <input type="date" id="nameSearchDate" required>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">
+          <i class="bi bi-search"></i> Search Train
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2><i class="bi bi-gear"></i> Settings</h2>
+
+      <div class="settings-section" id="userSettings">
+        <!-- User info will be populated here -->
+      </div>
+
+      <div class="settings-section">
+        <h3>Preferences</h3>
+        <div class="settings-item">
+          <label>
+            <input type="checkbox" id="emailNotifications">
+            <span><i class="bi bi-envelope"></i> Email Notifications</span>
+          </label>
+        </div>
+        <div class="settings-item">
+          <label>
+            <input type="checkbox" id="smsNotifications">
+              <span><i class="bi bi-phone"></i> SMS Notifications</span>
+          </label>
         </div>
       </div>
-    </footer>
 
-    <script type="module" src="./data.js"></script>
-    <script type="module" src="./script.js"></script>
+      <div class="settings-actions">
+        <button id="logout" class="btn btn-danger btn-full hidden">
+          <i class="bi bi-box-arrow-in-right"></i> Logout
+        </button>
+        <button id="login" class="btn btn-danger btn-full hidden">
+          <i class="bi bi-box-arrow-in-left"></i> Login
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 RailBook. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./data.js"></script>
+  <script type="module" src="./script.js"></script>
 </body>
 </html>
