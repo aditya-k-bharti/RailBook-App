@@ -18,13 +18,13 @@ import{ showNotification, formatDate, $id } from './script.js'
 Admin Security Check
 ============================*/
 
-// const currentUser = getCurrentUser();
-// if(!currentUser || currentUser.role !== 'admin'){
-//   showNotification('Unauthorized Access! Admin login required.', 'error');
-//   setTimeout(() => {
-//     window.location.href = '../auth.js'
-//   }, 1500);
-// }
+const currentUser = getCurrentUser();
+if(!currentUser || currentUser.role !== 'admin'){
+  showNotification('Unauthorized Access! Admin login required.', 'error');
+  setTimeout(() => {
+    window.location.href = '../auth.js'
+  }, 1500);
+}
 
 /*==========================
 Sidebar Tab Switching
