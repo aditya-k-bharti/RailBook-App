@@ -22,7 +22,7 @@ const currentUser = getCurrentUser();
 if(!currentUser || currentUser.role !== 'admin'){
   showNotification('Unauthorized Access! Admin login required.', 'error');
   setTimeout(() => {
-    window.location.href = '../auth.js'
+    window.location.href = './auth.js'
   }, 1500);
 }
 
