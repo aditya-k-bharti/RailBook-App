@@ -224,6 +224,27 @@ body{
   display: flex;
   gap: 0.5rem;
   align-items: center;
+  position: relative;
+}
+
+.nav-menu a::after{
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 0;
+  height: 2.5px;
+  background: var(--primary-color);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-menu a:hover::after{
+  width: 100%;
+}
+
+.nav-menu a.active::after{
+  width: 100%;
 }
 
 .nav-menu a:hover, .nav-menu a.active {
@@ -267,7 +288,7 @@ body{
 
 .settings-toggle:hover, .theme-toggle:hover {
   border-color: var(--primary-color);
-  transform: rotate(180deg) scale(1.1);
+  transform: rotate(360deg) scale(1.1);
 }
 
 .theme-icon {
@@ -297,6 +318,7 @@ body{
   text-align: center;
   position: relative;
   overflow: hidden;
+  margin-top: 10px;
 }
 
 .btn::before{
@@ -680,6 +702,10 @@ body{
   font-size: 0.9rem;
 }
 
+/*========================
+ Settings Modal 
+ ========================*/
+
 .settings-section{
   margin-bottom: 2rem;
 }
@@ -690,7 +716,11 @@ body{
 }
 
 .settings-item{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   margin-bottom: 1rem;
+  position: relative;
 }
 
 .settings-item label{
@@ -698,11 +728,41 @@ body{
   align-items: center;
   gap: 0.5rem;
   cursor: pointer;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
 .settings-actions{
   margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-actions .hidden{
+  display: none !important; 
+}
+
+.theme-select, .language-select{
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border: 2px solid var(--border-color);
+  background: var(--bg-white);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.theme-select:focus, .language-select:focus{
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
 }
 
 /*========================
@@ -1800,7 +1860,7 @@ body.dark-mode .navbar{
   min-width: 150px;
 }
 
-.empty-state{
+.search-empty-state{
   text-align: center;
   padding: 4rem 2rem;
   background: var(--bg-white);
@@ -1835,9 +1895,9 @@ body.dark-mode .navbar{
 
 /*========================
  Booking Page 
- ========================*/
+========================*/
 
- .page-header{
+.page-header{
   text-align: center;
   margin-bottom: 3rem;
   animation: fadeInDownBook 0.6s ease-out;
@@ -2251,11 +2311,11 @@ body.dark-mode .navbar{
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 400px;
+  min-height: calc(100vh - 120px);
   animation: fadeInBook 0.6s ease-out;
 }
 
-.empty-state{
+.booking-empty-state{
   text-align: center;
   max-width: 400px;
   animation: fadeInBook 0.8s ease-out;
@@ -2278,22 +2338,54 @@ body.dark-mode .navbar{
   color: var(--primary-color);
 }
 
-.empty-state h3{
+.booking-empty-state h3{
   font-size: 1.8rem;
   color: var(--text-primary);
   margin-bottom: 1rem;
   font-weight: 700;
 }
 
-.empty-state p{
+.booking-empty-state p{
   font-size: 1.1rem;
   color: var(--text-secondary);
   margin-bottom: 2rem;
   line-height: 1.6;
 }
 
-.empty-state .btn{
+.booking-empty-state .btn{
   margin-top: 1rem;
+}
+
+.filter-wrapper{
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.sort-dropdown{
+  position: absolute;
+  top: 110%;
+  right: 10;
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  z-index: 10;
+  min-width: 150px;
+}
+
+.sort-item{
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  transition: 0.2s;
+}
+
+.sort-item:hover{
+  background: var(--ticket-accent);
 }
 
 /*========================
@@ -2726,7 +2818,7 @@ body.dark-mode .navbar{
   color: var(--primary-color);
 }
 
-.no-bookings{
+.no-trackings{
   display: none;
   justify-content: center;
   align-items: center;
@@ -2734,7 +2826,7 @@ body.dark-mode .navbar{
   animation: trackFadeIn 0.5s ease-out;
 }
 
-.empty-state{
+.tracking-empty-state{
   text-align: center;
   padding: 3rem;
   background: var(--bg-white);
@@ -2748,7 +2840,7 @@ body.dark-mode .navbar{
   transform: translateY(-5px);
 }
 
-.empty-icon{
+.tracking-empty-icon{
   font-size: 4rem;
   color: var(--text-secondary);
   display: block;

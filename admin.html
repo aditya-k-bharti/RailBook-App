@@ -187,7 +187,7 @@
         </div>
 
         <!-- Users -->
-        <div id="adminUsers" class="admin-cotent">
+        <div id="adminUsers" class="admin-content">
           <h2><i class="bi bi-people"></i> All Users</h2>
           <div id="usersList" class="admin-table">
             <table>
@@ -208,9 +208,9 @@
         </div>
 
         <!-- Most Booked Trains -->
-        <div id="adminPopular" class="admin-cotent">
+        <div id="adminPopular" class="admin-content">
           <h2><i class="bi bi-graph-up"></i> Most Booked Trains</h2>
-          <div id="popularTrains" class="pupular-trains-grid"></div>
+          <div id="popularTrains" class="popular-trains-grid"></div>
         </div>
 
         <!-- Coupons Management -->
@@ -333,7 +333,7 @@
         </div>
         <div class="form-group">
           <label>
-            <input type="checkbox" id="editCouponCode">
+            <input type="checkbox" id="editCouponActive">
             <span>Active</span>
           </label>
         </div>
@@ -373,6 +373,22 @@
 
       <div class="settings-section">
         <h3>Preferences</h3>
+        <div class="setting-item">
+          <label for="themeSelect">Theme:</label>
+          <select id="themeSelect" class="theme-select">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="auto">Auto</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label for="languageSelect">Language:</label>
+          <select id="languageSelect" class="language-select">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="es">Spanish</option>
+          </select>
+        </div>
         <div class="settings-item">
           <label>
             <input type="checkbox" id="emailNotifications">
@@ -385,13 +401,14 @@
             <span><i class="bi bi-phone"></i> SMS Notifications</span>
           </label>
         </div>
+        <button class="btn btn-warning btn-full" onclick="saveSettings()"><i class="bi bi-save"></i> Save Changes</button>
       </div>
 
       <div class="settings-actions">
         <button id="logout" class="btn btn-danger btn-full hidden">
           <i class="bi bi-box-arrow-in-right"></i> Logout
         </button>
-        <button id="login" class="btn btn-danger btn-full hidden">
+        <button id="login" class="btn btn-primary btn-full hidden">
           <i class="bi bi-box-arrow-in-left"></i> Login
         </button>
       </div>
@@ -407,7 +424,8 @@
   </footer>
 
   <script type="module" src="./data.js"></script>
-  <!-- <script type="module" src="./script.js"></script> -->
-   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./admin.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </body>
 </html>

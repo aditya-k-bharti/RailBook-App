@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Book train tickets, search trains, and track live status with RailBook - Fast, relliable, and user-friendly.">
+  <meta name="description" content="Book train tickets, search trains, and track live status with RailBook - Fast, reliable, and user-friendly.">
   <meta name="keywords" content="train booking, train ticket, IRCTC alternative, track train.">
   <title>Train Ticket Booking & Tracking System</title>
   <link rel="stylesheet" href="style.css">
@@ -52,7 +52,7 @@
   <section class="hero">
     <div class="hero-content">
       <h1 class="hero-title">Book Your Train Journey</h1>
-      <p class="hero-subtitle">Fast, Easy, and Reliable Train Ticket Booking with Real - Time Tracking</p>
+      <p class="hero-subtitle">Fast, Easy, and Reliable Train Ticket Booking with Real-Time Tracking</p>
 
       <div class="quick-search">
         <h2>Quick Search</h2>
@@ -146,6 +146,22 @@
 
       <div class="settings-section">
         <h3>Preferences</h3>
+        <div class="setting-item">
+          <label for="themeSelect">Theme:</label>
+          <select id="themeSelect" class="theme-select">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="auto">Auto</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label for="languageSelect">Language:</label>
+          <select id="languageSelect" class="language-select">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="es">Spanish</option>
+          </select>
+        </div>
         <div class="settings-item">
           <label>
             <input type="checkbox" id="emailNotifications">
@@ -158,13 +174,14 @@
             <span><i class="bi bi-phone"></i> SMS Notifications</span>
           </label>
         </div>
+        <button class="btn btn-warning btn-full" onclick="saveSettings()"><i class="bi bi-save"></i> Save Changes</button>
       </div>
 
       <div class="settings-actions">
         <button id="logout" class="btn btn-danger btn-full hidden">
           <i class="bi bi-box-arrow-in-right"></i> Logout
         </button>
-        <button id="login" class="btn btn-danger btn-full hidden">
+        <button id="login" class="btn btn-primary btn-full hidden">
           <i class="bi bi-box-arrow-in-left"></i> Login
         </button>
       </div>
@@ -204,5 +221,6 @@
 
   <script type="module" src="./data.js"></script>
   <script type="module" src="./script.js"></script>
+  <script type="module" src="./index.js"></script>
 </body>
 </html>

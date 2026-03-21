@@ -26,7 +26,7 @@
           <li><a href="booking.html">
             <i class="bi bi-ticket-perforated"></i> My Bookings
           </a></li>
-          <li><a href="tracking.html">
+          <li><a href="tracking.html" class="active">
             <i class="bi bi-geo-alt"></i> Track Train
           </a></li>
           <li id="adminNavItem" class="hidden"><a href="admin.html">
@@ -67,7 +67,7 @@
       </div>
 
       <div id="trackingResults" class="tracking-results hidden">
-        <div class="training-info-card">
+        <div class="tracking-info-card">
           <div class="train-header">
             <h2 id="trackTrainName"></h2>
             <span class="train-number" id="trackTrainNum"></span>
@@ -139,9 +139,9 @@
         </div>
       </div>
     
-      <div id="noTracking" class="no-bookings">
-        <div class="empty-state">
-          <span class="empty-icon"><i class="bi bi-search"></i></span>
+      <div id="noTracking" class="no-trackings">
+        <div class="tracking-empty-state">
+          <span class="tracking-empty-icon"><i class="bi bi-search"></i></span>
           <h3>Train Not Found</h3>
           <p>Please check the train number or PNR and try again.</p>
         </div>
@@ -154,33 +154,50 @@
     <div class="modal-content">
       <span class="close">&times;</span>
       <h2><i class="bi bi-gear"></i> Settings</h2>
-      
+
       <div class="settings-section" id="userSettings">
         <!-- User info will be populated here -->
       </div>
 
       <div class="settings-section">
         <h3>Preferences</h3>
-        <div class="setting-item">
+        <div class="settings-item">
+          <label for="themeSelect">Theme:</label>
+          <select id="themeSelect" class="theme-select">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="auto">Auto</option>
+          </select>
+        </div>
+        <div class="settings-item">
+          <label for="languageSelect">Language:</label>
+          <select id="languageSelect" class="language-select">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="es">Spanish</option>
+          </select>
+        </div>
+        <div class="settings-item">
           <label>
             <input type="checkbox" id="emailNotifications">
-            <span>Email Notifications</span>
+            <span><i class="bi bi-envelope"></i> Email Notifications</span>
           </label>
         </div>
-        <div class="setting-item">
+        <div class="settings-item">
           <label>
             <input type="checkbox" id="smsNotifications">
-            <span>SMS Notifications</span>
+            <span><i class="bi bi-phone"></i> SMS Notifications</span>
           </label>
         </div>
+        <button class="btn btn-warning btn-full" onclick="saveSettings()"><i class="bi bi-save"></i> Save Changes</button>
       </div>
 
       <div class="settings-actions">
-        <button class="btn btn-danger btn-full hidden" id="logoutBtn">
-          <i class="bi bi-box-arrow-right"></i> Logout
+        <button id="logout" class="btn btn-danger btn-full hidden">
+          <i class="bi bi-box-arrow-in-right"></i> Logout
         </button>
-        <button class="btn btn-primary btn-full hidden" id="loginBtn">
-          <i class="bi bi-box-arrow-in-right"></i> Login
+        <button id="login" class="btn btn-primary btn-full hidden">
+          <i class="bi bi-box-arrow-in-left"></i> Login
         </button>
       </div>
     </div>
@@ -196,5 +213,6 @@
 
   <script type="module" src="./data.js"></script>
   <script type="module" src="./script.js"></script>
+  <script type="module" src="./tracking.js"></script>
 </body>
 </html>

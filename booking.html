@@ -48,7 +48,7 @@
     <div class="container">
       <div class="page-header">
         <h1 class="page-title">
-          <i class="bibi-ticket-perforated-fill"></i> My Bookings
+          <i class="bi bi-ticket-perforated-fill"></i> My Bookings
         </h1>
         <p class="page-subtitle">Manage and track all your train reservations</p>
       </div>
@@ -69,12 +69,25 @@
         </button>
       </div>
 
+      <div class="filter-wrapper">
+        <button id="sortToggleBtn" class="btn btn-primary"><i class="bi bi-arrow-down-up"></i> Filter</button>
+
+        <div id="sortOptions" class="sort-dropdown hidden">
+          <div class="sort-item" data-type="latest">
+            Latest <i class="bi bi-arrow-down"></i>
+          </div>
+          <div class="sort-item" data-type="earliest">
+            Earliest <i class="bi bi-arrow-up"></i>
+          </div>
+        </div>
+      </div>
+
       <div id="bookingList" class="booking-list">
           <!-- Bookings will be populated here -->
       </div>
-
+      
       <div id="noBookings" class="no-bookings hidden">
-        <div class="empty-state">
+        <div class="booking-empty-state">
           <div class="empty-icon-wrapper">
             <i class="bi bi-inbox"></i>
           </div>
@@ -131,6 +144,22 @@
 
       <div class="settings-section">
         <h3>Preferences</h3>
+        <div class="setting-item">
+          <label for="themeSelect">Theme:</label>
+          <select id="themeSelect" class="theme-select">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="auto">Auto</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label for="languageSelect">Language:</label>
+          <select id="languageSelect" class="language-select">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="es">Spanish</option>
+          </select>
+        </div>
         <div class="settings-item">
           <label>
             <input type="checkbox" id="emailNotifications">
@@ -143,13 +172,14 @@
             <span><i class="bi bi-phone"></i> SMS Notifications</span>
           </label>
         </div>
+        <button class="btn btn-warning btn-full" onclick="saveSettings()"><i class="bi bi-save"></i> Save Changes</button>
       </div>
 
       <div class="settings-actions">
         <button id="logout" class="btn btn-danger btn-full hidden">
           <i class="bi bi-box-arrow-in-right"></i> Logout
         </button>
-        <button id="login" class="btn btn-danger btn-full hidden">
+        <button id="login" class="btn btn-primary btn-full hidden">
           <i class="bi bi-box-arrow-in-left"></i> Login
         </button>
       </div>
@@ -165,6 +195,7 @@
   </footer>
 
   <script type="module" src="./data.js"></script>
-  <!-- <script type="module" src="./script.js"></script> -->
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./booking.js"></script>
 </body>
 </html>
